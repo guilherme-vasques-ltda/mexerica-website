@@ -20,12 +20,23 @@ const DOCS_PAGES = {
   "/docs/routines": "/features/routines",
 };
 
+// Feeds de download que a página /download lê na mesma origem. Só estes três nomes, sem proxy aberto:
+// o Worker busca o arquivo público em download.mexerica.app e devolve com cache curto de borda.
+const FEEDS = {
+  "/download/feeds/latest-mac.yml": "https://download.mexerica.app/desktop/stable/latest-mac.yml",
+  "/download/feeds/latest.yml": "https://download.mexerica.app/desktop/stable/latest.yml",
+  "/download/feeds/latest-linux.yml": "https://download.mexerica.app/desktop/stable/latest-linux.yml",
+};
+const FEED_CACHE = "public, max-age=300, s-maxage=300";
+
 // As páginas são HTML estático; os scripts são /assets/site.js (sem eval) e o gtm.js/gtag.js do Google,
 // que o site.js injeta quando GTM_ID ou GA_ID está preenchido. Nada de script inline.
 // Os estilos ainda vêm em atributos style e num <style> por página: por isso 'unsafe-inline' em style-src.
 // Os hosts do Google seguem a orientação oficial de CSP do gtag/gtm; o Himetrica usa cdn.himetrica.com
 // para o tracker.js e app.himetrica.com para a coleta (fetch e sendBeacon);
 // us.i.posthog.com recebe só o evento de erro de JavaScript (fetch de site.js, desligado enquanto POSTHOG_KEY estiver vazio).
+// /download/feeds/latest*.yml são servidos por este Worker a partir de download.mexerica.app (só os 3 nomes fixos),
+// para a página /download ler os feeds na mesma origem, sem depender de CORS na origem dos downloads.
 const CSP = [
   "default-src 'none'",
   "script-src 'self' https://www.googletagmanager.com https://cdn.himetrica.com https://clerk.mexerica.app https://challenges.cloudflare.com",
@@ -55,6 +66,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const key = url.pathname.length > 1 ? url.pathname.replace(/\/$/, "") : url.pathname;
+    if (Object.hasOwn(FEEDS, key)) {
+      const upstream = await fetch(FEEDS[key], { redirect: "manual", cf: { cacheTtl: 300 } });
+      if (!upstream.ok) return new Response(null, { status: upstream.status, headers: { ...HEADERS, "Cache-Control": "no-store" } });
+      return new Response(upstream.body, {
+        status: 200,
+        headers: { ...HEADERS, "Content-Type": "text/yaml; charset=utf-8", "Cache-Control": FEED_CACHE },
+      });
+    }
     const docsKey = key.replace(/^\/(?:pt|es)(?=\/docs(?:\/|$))/, "");
     if (docsKey === "/docs" || docsKey.startsWith("/docs/")) {
       return new Response(null, {
