@@ -55,13 +55,11 @@ function mostraErro(cartao) {
 function preenche(cartao, versao, data, itens) {
   var status = cartao.querySelector("[data-dl-status]");
   var acoes = cartao.querySelector("[data-dl-actions]");
-  var meta = cartao.querySelector("[data-dl-meta]");
   var partes = ["Versão " + versao];
   if (data) partes.push(data);
   if (itens[0] && itens[0].tamanho) partes.push(itens[0].tamanho);
   if (status) status.textContent = partes.join(" · ");
   if (acoes) acoes.hidden = false;
-  if (meta) meta.textContent = partes.join(" · ");
   itens.forEach(function (item) {
     var a = cartao.querySelector('[data-dl-link="' + item.chave + '"]');
     if (a) { a.href = BASE + item.url; a.hidden = false; }
@@ -69,7 +67,7 @@ function preenche(cartao, versao, data, itens) {
 }
 
 function carrega(os, cartao) {
-  fetch(FEEDS[os], { credentials: "omit", referrerPolicy: "no-referrer" })
+  fetch(FEEDS[os], { credentials: "omit", redirect: "manual", referrerPolicy: "no-referrer" })
     .then(function (r) { if (!r.ok) throw new Error("feed"); return r.text(); })
     .then(function (texto) {
       var versao = campo("version", texto);

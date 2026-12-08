@@ -67,8 +67,8 @@ export default {
     const url = new URL(request.url);
     const key = url.pathname.length > 1 ? url.pathname.replace(/\/$/, "") : url.pathname;
     if (Object.hasOwn(FEEDS, key)) {
-      const upstream = await fetch(FEEDS[key], { cf: { cacheTtl: 300 } });
-      if (!upstream.ok) return new Response(null, { status: upstream.status, headers: HEADERS });
+      const upstream = await fetch(FEEDS[key], { redirect: "manual", cf: { cacheTtl: 300 } });
+      if (!upstream.ok) return new Response(null, { status: upstream.status, headers: { ...HEADERS, "Cache-Control": "no-store" } });
       return new Response(upstream.body, {
         status: 200,
         headers: { ...HEADERS, "Content-Type": "text/yaml; charset=utf-8", "Cache-Control": FEED_CACHE },
