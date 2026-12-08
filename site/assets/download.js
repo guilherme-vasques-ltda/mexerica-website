@@ -1,6 +1,12 @@
 // Mexerica /download: lê os feeds em /download/feeds/ (o Worker do site os busca em download.mexerica.app)
 // e monta os links, que apontam direto para download.mexerica.app.
-// Sem cookie, sem storage, sem innerHTML: monta tudo com createElement/textContent.
+// Sem cookie, sem storage, sem innerHTML: monta tudo com textContent. Os textos seguem o idioma da página (html lang).
+var TEXTOS = {
+  "pt-BR": { versao: "Versão", breve: "Em breve.", seu: "Para o seu aparelho", locale: "pt-BR", procurando: "Procurando a versão mais recente…" },
+  en: { versao: "Version", breve: "Coming soon.", seu: "For your device", locale: "en", procurando: "Looking for the latest version…" },
+  es: { versao: "Versión", breve: "Próximamente.", seu: "Para tu equipo", locale: "es", procurando: "Buscando la versión más reciente…" },
+};
+var T = TEXTOS[document.documentElement.lang] || TEXTOS["pt-BR"];
 var FEEDS = {
   mac: "/download/feeds/latest-mac.yml",
   windows: "/download/feeds/latest.yml",
@@ -11,15 +17,6 @@ var BASE = "https://download.mexerica.app/desktop/stable/";
 function campo(nome, texto) {
   var m = texto.match(new RegExp("^" + nome + ":[ \\t]*([^\\r\\n]+)", "m"));
   return m ? m[1].trim().replace(/^'|'$/g, "") : "";
-}
-
-function arquivoDoFeed(texto, sufixo) {
-  var blocos = texto.match(/^\s+-\s*url:\s*([^\r\n]+)/gm) || [];
-  for (var i = 0; i < blocos.length; i++) {
-    var url = blocos[i].replace(/^\s+-\s*url:\s*/, "").trim().replace(/^'|'$/g, "");
-    if (url.slice(-sufixo.length) === sufixo) return url;
-  }
-  return "";
 }
 
 function tamanhoMB(bloco) {
@@ -41,13 +38,12 @@ function porSufixo(texto, sufixo) {
 function formataData(iso) {
   var d = new Date(iso);
   if (isNaN(d.getTime())) return "";
-  var meses = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
-  return d.getUTCDate() + " de " + meses[d.getUTCMonth()] + " de " + d.getUTCFullYear();
+  return new Intl.DateTimeFormat(T.locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d);
 }
 
 function mostraErro(cartao) {
   var status = cartao.querySelector("[data-dl-status]");
-  if (status) status.textContent = "Em breve.";
+  if (status) status.textContent = T.breve;
   var acoes = cartao.querySelector("[data-dl-actions]");
   if (acoes) acoes.hidden = true;
 }
@@ -55,7 +51,7 @@ function mostraErro(cartao) {
 function preenche(cartao, versao, data, itens) {
   var status = cartao.querySelector("[data-dl-status]");
   var acoes = cartao.querySelector("[data-dl-actions]");
-  var partes = ["Versão " + versao];
+  var partes = [T.versao + " " + versao];
   if (data) partes.push(data);
   if (itens[0] && itens[0].tamanho) partes.push(itens[0].tamanho);
   if (status) status.textContent = partes.join(" · ");
@@ -118,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
       cartao.classList.add("is-mine");
       var selo = document.createElement("span");
       selo.className = "dl-badge";
-      selo.textContent = "Para o seu aparelho";
+      selo.textContent = T.seu;
       cartao.insertBefore(selo, cartao.firstChild);
     }
   }

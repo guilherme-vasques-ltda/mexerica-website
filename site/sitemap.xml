@@ -168,4 +168,25 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/security/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/security/"/>
   </url>
+  <url>
+    <loc>https://mexerica.app/download/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/download/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/download/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/pt/download/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/pt/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/download/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/pt/download/"/>
+  </url>
+  <url>
+    <loc>https://mexerica.app/es/download/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mexerica.app/es/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mexerica.app/pt/download/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mexerica.app/es/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mexerica.app/es/download/"/>
+  </url>
 </urlset>

@@ -276,7 +276,7 @@ const home = await get("/");
 ok(home.status === 200, `/: 200 (${home.status})`);
 
 // 4b. Rotas públicas principais: 200 direto, sem redirecionar.
-for (const path of ["/", "/pt/", "/es/", "/about/", "/routines/", "/vs/", "/pt/routines/", "/pt/vs/", "/es/routines/", "/es/vs/", "/cloud/", "/pt/cloud/", "/es/cloud/", "/assets/cloud.css", "/assets/cloud-waitlist.js", "/robots.txt", "/sitemap.xml", "/llms.txt", "/assets/site.js", "/assets/routines.js"]) {
+for (const path of ["/", "/pt/", "/es/", "/about/", "/routines/", "/vs/", "/pt/routines/", "/pt/vs/", "/es/routines/", "/es/vs/", "/download/", "/pt/download/", "/es/download/", "/cloud/", "/pt/cloud/", "/es/cloud/", "/assets/cloud.css", "/assets/cloud-waitlist.js", "/robots.txt", "/sitemap.xml", "/llms.txt", "/assets/site.js", "/assets/routines.js"]) {
   const r = await get(path);
   ok(r.status === 200, `${path}: 200 sem redirecionar (${r.status})`);
 }
