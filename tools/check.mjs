@@ -168,7 +168,7 @@ for (const f of planos) {
   ok(/<li>(Everything in Power|Tudo do Power|Todo lo de Power)<\/li>/.test(secao("teams")), `${f}: o Teams parte do Power`);
   ok(!/\btokens?\b|R\$ 49|USD 19|uso justo|fair use|uso justo|classif/i.test(s), `${f}: sem número de token, preço antigo, uso justo nem classificador`);
   const externos = [...s.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
-  ok(externos.every((h) => /^https:\/\/(github\.com\/guilherme-vasques-ltda\/mexerica-agents|accounts\.mexerica\.app\/waitlist|web\.mexerica\.app\/|docs\.mexerica\.app\/(features\/routines)?)$/.test(h)), `${f}: sem link de pagamento (só GitHub, lista de espera, login e documentação)`);
+  ok(externos.every((h) => /^https:\/\/(github\.com\/guilherme-vasques-ltda\/mexerica-power|accounts\.mexerica\.app\/waitlist|web\.mexerica\.app\/|docs\.mexerica\.app\/(features\/routines)?)$/.test(h)), `${f}: sem link de pagamento (só GitHub, lista de espera, login e documentação)`);
   const tagLivre = { "plans/index.html": "Free", "pt/plans/index.html": "Livre", "es/plans/index.html": "Libre" }[f];
   ok(["free", "light", "power", "teams"].every((id) => secao(id).includes('<span class="tag-livre">' + tagLivre + '</span>')), `${f}: tag "${tagLivre}" dos conectores livres em todos os cartões`);
   ok(Object.entries(precos[f]).every(([id, p]) => secao(id).includes(p)), `${f}: preço de cada plano (Light, Power e Teams)`);
