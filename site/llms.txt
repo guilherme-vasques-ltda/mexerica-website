@@ -1,6 +1,6 @@
 # Mexerica
 
-> Mexerica is an open-source app in development for a team of AI agents led by Berga. The Hub runs on your own computer or server. There is no published installer. The open edition does not require a Mexerica account.
+> Mexerica is an open-source app in development for a team of AI agents led by Berga. The Hub runs on your own computer or server. Mac and Linux installers are on the download page: https://mexerica.app/download/. The open edition does not require a Mexerica account.
 
 ## Key facts
 
