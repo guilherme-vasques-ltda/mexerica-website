@@ -26,13 +26,14 @@ const DOCS_PAGES = {
 // Os hosts do Google seguem a orientação oficial de CSP do gtag/gtm; o Himetrica usa cdn.himetrica.com
 // para o tracker.js e app.himetrica.com para a coleta (fetch e sendBeacon);
 // us.i.posthog.com recebe só o evento de erro de JavaScript (fetch de site.js, desligado enquanto POSTHOG_KEY estiver vazio).
+// download.mexerica.app serve os feeds latest*.yml que /download lê (fetch de download.js, só leitura, sem credenciais).
 const CSP = [
   "default-src 'none'",
   "script-src 'self' https://www.googletagmanager.com https://cdn.himetrica.com https://clerk.mexerica.app https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://img.clerk.com",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://app.himetrica.com https://clerk.mexerica.app https://us.i.posthog.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://app.himetrica.com https://clerk.mexerica.app https://us.i.posthog.com https://download.mexerica.app",
   "frame-src https://challenges.cloudflare.com",
   "manifest-src 'self'",
   "base-uri 'none'",
