@@ -1,9 +1,10 @@
-// Mexerica /download: lê os feeds públicos em download.mexerica.app e monta os links da página.
+// Mexerica /download: lê os feeds em /download/feeds/ (o Worker do site os busca em download.mexerica.app)
+// e monta os links, que apontam direto para download.mexerica.app.
 // Sem cookie, sem storage, sem innerHTML: monta tudo com createElement/textContent.
 var FEEDS = {
-  mac: "https://download.mexerica.app/desktop/stable/latest-mac.yml",
-  windows: "https://download.mexerica.app/desktop/stable/latest.yml",
-  linux: "https://download.mexerica.app/desktop/stable/latest-linux.yml",
+  mac: "/download/feeds/latest-mac.yml",
+  windows: "/download/feeds/latest.yml",
+  linux: "/download/feeds/latest-linux.yml",
 };
 var BASE = "https://download.mexerica.app/desktop/stable/";
 
@@ -94,11 +95,16 @@ function carrega(os, cartao) {
 }
 
 function meuSistema() {
-  var ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
-  if (/Android|iPhone|iPad|iPod/i.test(ua)) return /Android/i.test(ua) ? "android" : "ios";
-  if (/Win/i.test(ua)) return "windows";
+  var ua = navigator.userAgent || "";
+  var plat = navigator.platform || "";
+  var toque = navigator.maxTouchPoints > 1;
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && toque)) return "ios";
+  if (/Win64|Win32|Windows/i.test(ua)) return "windows";
+  if (/Macintosh|Mac OS X/i.test(ua)) return "mac";
   if (/Linux|X11|CrOS/i.test(ua)) return "linux";
-  if (/Mac|Darwin/i.test(ua)) return "mac";
+  if (/Win/i.test(plat)) return "windows";
+  if (/Mac|Darwin/i.test(plat)) return "mac";
   return "";
 }
 
