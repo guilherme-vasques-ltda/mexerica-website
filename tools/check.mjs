@@ -250,6 +250,20 @@ async function get(path) {
 }
 
 const legal = { "/privacy": "Privacy Policy", "/privacidade": "Política de Privacidade", "/terms": "Terms of Use", "/termos": "Termos de Uso" };
+const deletionPages = [
+  ["/delete-account", "Delete your Mexerica account", "privacy", "en"],
+  ["/pt/delete-account", "Excluir sua conta Mexerica", "privacidade", "pt-BR"],
+  ["/es/delete-account", "Eliminar tu cuenta de Mexerica", "es/privacy", "es"],
+];
+for (const [path, title, privacy, lang] of deletionPages) {
+  legal[path] = title;
+  const policy = readFileSync(join(siteDir, privacy, "index.html"), "utf8");
+  ok(policy.includes(`href="${path}/"`), `${privacy}: link para ${path}/`);
+  const page = readFileSync(join(siteDir, path.slice(1), "index.html"), "utf8");
+  ok(page.includes(`<html lang="${lang}">`) && page.includes(`href="/${privacy}/"`), `${path}/: idioma e link de privacidade`);
+  ok(deletionPages.every(([other]) => page.includes(`href="${other}/"`)), `${path}/: navegação nos três idiomas`);
+  ok(page.includes('href="mailto:privacy@mexerica.app?subject=') && !/<(?:script|form)\b/i.test(page), `${path}/: pedido por e-mail sem login nem script`);
+}
 // O CI roda este arquivo também contra o pacote fixado, que ainda não tem a página de subprocessadores: as rotas novas só valem quando o pacote a traz.
 if (files.includes("subprocessors/index.html")) Object.assign(legal, { "/subprocessors": "Subprocessors", "/subprocessadores": "Subprocessadores", "/es/subprocessors": "Subencargados del tratamiento" });
 if (files.includes("security/index.html")) Object.assign(legal, { "/security": "Security", "/seguranca": "Segurança", "/es/security": "Seguridad" });
