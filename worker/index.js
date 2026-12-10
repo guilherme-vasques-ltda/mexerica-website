@@ -3,6 +3,9 @@
 const LEGAL = {
   "/privacy": "/privacy/",
   "/privacidade": "/privacidade/",
+  "/delete-account": "/delete-account/",
+  "/pt/delete-account": "/pt/delete-account/",
+  "/es/delete-account": "/es/delete-account/",
   "/terms": "/terms/",
   "/termos": "/termos/",
   "/subprocessors": "/subprocessors/",
